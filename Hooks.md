@@ -1,5 +1,3 @@
-# Hooks
-
 ##locate_anything_basic_markup
 **Description** : makes the custom tags passed in argument available in the template editors(tooltip/Navlist). 
  
