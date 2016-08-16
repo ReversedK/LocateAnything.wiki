@@ -1,4 +1,4 @@
-## the Addon Helper Class
+## The Addon Helper Class
 
 The Addon Helper Class is essentially a wrapper designed to facilitate greatly the development of addons.
 It contains all the methods you need to add new filters, post type, markers, map layout and more.Just call the methods,the Addon Helper does the work for you.  
@@ -16,9 +16,9 @@ They are used in the navlist and tooltip template editors. They symbolize a piec
 This method allows you to define new custom tags.
 
 **Args :**  
-[array] $arr_tags  array of tags.  Form expected: $arr_tags = array(field name => Tagname);   
-[string] $scope  The scope of the filters : a post type, "user" or "all"
-[string] $getDataCallbackFn    callback function name, gets the datas for passed field and marker ID
+[array] $arr_tags : array of tags.  Form expected: `$arr_tags = array(field name => Tagname);`   
+[string] $scope : The scope of the filters : a post type, "user" or "all"
+[string] $getDataCallbackFn  :  callback function name, gets the datas for passed field and marker ID
 [string] $addon_name : Addon name, no space or special char  
 
 
@@ -32,43 +32,19 @@ $tags = array ('MyAddon_field_animal_owned'=>sanitize_key('Animal owned');
 Locate_Anything_Addon_Helper::define_custom_tags($tags,'all',$getDataCallbackFn,$addon_name)
 ```
 
-**Example of callback function : **
+**Example of callback function :**
 This function fetches the data from various external functions( 'get_bogus_user_data' and 'get_status') and returns the appropriate field
 
 ```php
-	public static function get_vars($field,$id){
-	    if($field=='MyAddon_status') $r = get_status($id); 
-	   else {
-            $p=get_bogus_user_data($id);	// returns array('Animal_owned'=>'cat','eye_color'=>'blue','age'=>22)				
-	    $r = $p[$field];	
+    public static function get_vars($field,$id){
+        if($field=='MyAddon_status') $r = get_status($id); 
+       else {
+            $p=get_bogus_user_data($id);    // returns array('Animal_owned'=>'cat','eye_color'=>'blue','age'=>22)               
+        $r = $p[$field];    
             }
-         return $r;		
-	}
+         return $r;     
+    }
 ```
-
-### Locate_Anything_Addon_Helper::define_custom_tags($arr_tags,$scope,$getDataCallbackFn,$addon_name)
-**Description :**
-LocateAnything tags are pseudo-shortcodes of the form : `|nameOfTag|` , ex : `|MyAddon_field_animal_owned|`  
-They are used in the navlist and tooltip template editors. They symbolize a piece of data and will be substituted by their value at runtime.  
-This method allows you to define new custom tags.
-
-**Args :**
-[array] $arr_tags  array of tags.  Form expected: `$arr_tags = array(field name => Tagname);`  
-[string] $scope  The scope of the filters : a post type, "user" or "all"  
-[string] $getDataCallbackFn    callback function name, gets the datas for passed field and marker ID  
-[string] $addon_name : Addon name, no space or special char  
-
-
-**Example :**
-This will create a tag `|Animal_owned|` for the field `MyAddon_animal_owned` .  
-The new tag appears in the backoffice, in the "Tooltips & Navlist" tab.  
-You can now, if you want to, define a filter on that tag using Locate_Anything_Addon_Helper::define_filters.  
-
-```php 
-$tags = array ('MyAddon_field_animal_owned'=>sanitize_key('Animal owned');
-Locate_Anything_Addon_Helper::define_custom_tags($tags,'all',$getDataCallbackFn,$addon_name)
-```
-
 
 ### Locate_Anything_Addon_Helper::define_filters($arr_filters,$scope,$getDataCallbackFn,$addon_name)  
 
@@ -77,9 +53,9 @@ LocateAnything in its core version allows you to use any taxonomy as a filter.
 In case you need to search on something else than taxonomies like, for example a custom field or a LocateAnything tag, this method allows you to define new filters.   
 
 **Args :**  
-[array] $arr_filters  array of filters.  Form expected: $arr_filters = array(field name => array( 'name'=> filter caption,'values'=>array(field values)));   
-[string] $scope  The scope of the filters : a post type, "user" or "all"  
-[string] $getDataCallbackFn    callback function name, gets the datas for passed field and marker ID  
+[array] $arr_filters : array of filters.  Form expected: `$arr_filters = array(field name => array( 'name'=> filter caption,'values'=>array(field values)));`  
+[string] $scope : The scope of the filters : a post type, "user" or "all"  
+[string] $getDataCallbackFn  :  callback function name, gets the datas for passed field and marker ID  
 [string] $addon_name : Addon name, no space or special char  
 
 
@@ -95,11 +71,12 @@ Locate_Anything_Addon_Helper::define_filters($filters,'all',$getDataCallbackFn,$
 Asset methods are used to add new assets : new overlays, marker icons, map layout, navlist or tooltip preset, etc...   
 ### **Locate_Anything_Addon_Helper::add_overlays($addon_name, $overlays)**
 **Description :**
-Add overlays to the overlay list shown in General settings tab
-**Args :**  
+Add overlays to the overlay list shown in General settings tab  
+**Args :**   
 [string] $addon_name : Addon name, no space or special char   
 [array] $overlays [array of overlay objects]  
-**Overlay Object example :**
+
+**Overlay Object example :**  
 
 ```php 
     $overlays[]=(object) array(  
@@ -114,9 +91,9 @@ Add overlays to the overlay list shown in General settings tab
 ### Locate_Anything_Addon_Helper::add_marker_icons($addon_name, $markers)
 
 **Description :**
-Add marker icons to the  list shown in the Marker tab
+Add marker icons to the  list shown in the Marker tab  
 **Args :**  
-[string] $addon_name : Addon name, no space or special char  
+[string] $addon_name : Addon name, no space or special char    
 [array] $markers [array of marker icon objects]  
 
 **Marker Object example :**  
@@ -133,7 +110,7 @@ $markers[ ]=(object) array(
 ### Locate_Anything_Addon_Helper::add_map_layouts($addon_name, $layouts)
 
 **Description :**
-Add layouts to the  list shown in the Map Layouts tab
+Add layouts to the  list shown in the Map Layouts tab  
 **Args :**  
 [string] $addon_name : Addon name, no space or special char
 [array] $layouts [array of map layout objects]
@@ -147,8 +124,7 @@ $layouts[ ]=(object) array("url"=>dirname(__FILE__).’/layout/layout.php’,"na
 
 **Description :**
 
-Add Tooltip presets 
-
+Add Tooltip presets.  
 Tooltip presets are used in the tooltip that pops up when a marker is selected.  
 They contain a CSS class, a name and a HTML template that can contain LocateAnything tags. 
 
@@ -160,7 +136,7 @@ They contain a CSS class, a name and a HTML template that can contain LocateAnyt
 **Tooltip Preset Object example :**
 
 ```php 
-	$preset = (object)array("class"=>'nice-tooltips',"name"=>'Nice Tooltips',"template"=>"|small_thumbnail|
+    $preset = (object)array("class"=>'nice-tooltips',"name"=>'Nice Tooltips',"template"=>"|small_thumbnail|
 <p>|content_stripped|</p>");  
 ```
 
@@ -181,7 +157,7 @@ Like the tooltip presets they contain a CSS class, a name and a HTML template th
 **Tooltip Preset Object example :**
 
 ```php 
-	$preset = (object)array("class"=>'nice-tooltips',"name"=>'Nice Tooltips',"template"=>"|small_thumbnail|
+    $preset = (object)array("class"=>'nice-tooltips',"name"=>'Nice Tooltips',"template"=>"|small_thumbnail|
 <p>|content_stripped|</p>");  
 ```
 
