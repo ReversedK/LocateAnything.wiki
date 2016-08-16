@@ -1,7 +1,5 @@
 ## the Addon Helper Class
 
-There is two ways to develop an addon with LocateAnything: use the [Hooks](https://github.com/ReversedK/LocateAnything/wiki/Hooks) or the Addon Helper Class.  
-
 The Addon Helper Class is essentially a wrapper designed to facilitate greatly the development of addons.
 It contains most of (or all) the methods you need to add new filters, post type, markers, map layout and more.Just call the methods,the Addon Helper does the work for you.  
 
