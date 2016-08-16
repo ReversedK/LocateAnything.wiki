@@ -1,4 +1,4 @@
-## the Addon Helper Class ?
+## the Addon Helper Class
 
 There is two ways to develop an addon with LocateAnything: use the [Hooks](https://github.com/ReversedK/LocateAnything/wiki/Hooks) or the Addon Helper Class.  
 
