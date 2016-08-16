@@ -15,7 +15,7 @@ They are used in the navlist and tooltip template editors. They symbolize a piec
  
 This method allows you to define new custom tags.
 
-**Args :**
+**Args :**  
 [array] $arr_tags  array of tags.  Form expected: $arr_tags = array(field name => Tagname);   
 [string] $scope  The scope of the filters : a post type, "user" or "all"
 [string] $getDataCallbackFn    callback function name, gets the datas for passed field and marker ID
