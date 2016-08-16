@@ -126,10 +126,9 @@ $layouts[ ]=(object) array("url"=>dirname(__FILE__).’/layout/layout.php’,"na
 
 Add Tooltip presets.  
 Tooltip presets are used in the tooltip that pops up when a marker is selected.  
-They contain a CSS class, a name and a HTML template that can contain LocateAnything tags. 
+They contain a CSS class, a name and a HTML template that can contain LocateAnything tags.   
 
 **Args :**
-
 [string] $addon_name : Addon name, no space or special char  
 [array] $presets [array of preset objects]
 
@@ -144,13 +143,11 @@ They contain a CSS class, a name and a HTML template that can contain LocateAnyt
 
 **Description :**
 
-Add Navlist presets 
-
+Add Navlist presets.  
 Navlist presets are used in the navigation list linked to the map.  
-Like the tooltip presets they contain a CSS class, a name and a HTML template that can contain LocateAnything tags. 
+Like the tooltip presets they contain a CSS class, a name and a HTML template that can contain LocateAnything tags.   
 
 **Args :**
-
 [string] $addon_name : Addon name, no space or special char  
 [array] $presets [array of preset objects]
 
@@ -167,7 +164,7 @@ Like the tooltip presets they contain a CSS class, a name and a HTML template th
 [string] $addon_name : Addon name, no space or special char  
 [string] $fn : the name of the static method used to generate the option pane HTML code
 
-**Description : ** Adds an option pane to the Option page.  
+**Description :**  Adds an option pane to the Option page.  
 **Note** :  option names must be of the following form : `"locate-anything-option-"+your addon identifier+"-"+option name.` (ex : locate-anything-option-buddypress-xcpfield12)
 
 
