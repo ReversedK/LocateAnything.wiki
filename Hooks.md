@@ -27,7 +27,7 @@ function alter_marker_params($marker_params,$marker_id,$map_id){
 add_filter('locate_anything_marker_params',alter_marker_params,10,3);
 ```
 
-## locate_anything_find_markers_query_args
+## Hook : `locate_anything_find_markers_query_args`
 **Description** : Alter parameters of the find query. Those parameters will be used in a [query_posts](https://developer.wordpress.org/reference/functions/query_posts/) call by LocateAnything_Tools::findSomething()  
 
  **Arguments**  
