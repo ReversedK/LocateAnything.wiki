@@ -164,8 +164,9 @@ Like the tooltip presets they contain a CSS class, a name and a HTML template th
 [string] $addon_name : Addon name, no space or special char  
 [string] $fn : the name of the static method used to generate the option pane HTML code
 
-**Description :**  Adds an option pane to the Option page.  
-**Note** :  option names must be of the following form : `"locate-anything-option-"+your addon identifier+"-"+option name.` (ex : locate-anything-option-buddypress-xcpfield12)  
+**Description :**  Adds an option pane to the Option page.
+*Note* :  option names must be of the following form : `"locate-anything-option-"+your addon identifier+"-"+option name.` (ex : locate-anything-option-buddypress-xcpfield12)  
+
 **Example**  
 ```php
 public static function get_option_pane_html(){		
